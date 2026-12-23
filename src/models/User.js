@@ -7,7 +7,16 @@ const userSchema = new mongoose.Schema(
     password: { type: String, required: true },
     role: { type: String, enum: ['student', 'admin'], default: 'student' },
   },
-  { timestamps: true }
+  {
+    timestamps: true,
+    // Never include the password hash in API responses.
+    toJSON: {
+      transform: (doc, ret) => {
+        delete ret.password;
+        return ret;
+      },
+    },
+  }
 );
 
 userSchema.index({ email: 1 }, { unique: true });
